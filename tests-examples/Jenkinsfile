@@ -7,8 +7,8 @@ pipeline {
                 docker{
                     image 'node:18-alpine'
                     reuseNode true
-                }
-            }
+                     }
+                 }
             steps {
                 sh'''
                   ls -la
@@ -17,15 +17,16 @@ pipeline {
                   npm ci
                   ls -la
                 '''
-            }
-            stage('Test'){
+                 }
+            
+        stage('Test'){
                 agent{
                     docker{
                       image 'node:18-alpine'
                       reuseNode true
-                }
-            }
-        }
+                          }
+                     }
+                     }
             steps{
                 echo 'Test stage'
                 sh '''
@@ -33,7 +34,7 @@ pipeline {
                 npm test
                 '''
                     
-        }
+                 }
     }
 }
 }
